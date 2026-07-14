@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Clone - Premium Professional Network</title>
+  <meta name="description" content="Connect with professionals, find jobs, create posts, and message your network on this premium LinkedIn clone.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230a66c2%22><path d=%22M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z%22/></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- SVG Icons Library for Clean Vector Assets -->
+  <svg style="display: none;">
+    <symbol id="icon-logo" viewBox="0 0 24 24">
+      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M23 9v2h-2v10a1 1 0 0 1-1 1h-4v-6h-4v6H6a1 1 0 0 1-1-1V11H3V9l9-7 9 7zm-11-4.71L5.79 9H7v11h2v-6h6v6h2V9h1.21L12 4.29z"/>
+    </symbol>
+    <symbol id="icon-network" viewBox="0 0 24 24">
+      <path d="M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-6 2A2.5 2.5 0 1 0 6 11a2.5 2.5 0 0 0 6 15zm0-3.5A1 1 0 1 1 6 13a1 1 0 0 1 0-2zm12 3.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm0-3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-2.5a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1zM6.5 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm0-1.75a.25.25 0 1 1 0 .5.25.25 0 0 1 0-.5zm11 1.75a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm0-1.75a.25.25 0 1 1 0 .5.25.25 0 0 1 0-.5z"/>
+    </symbol>
+    <symbol id="icon-jobs" viewBox="0 0 24 24">
+      <path d="M17 6V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H2v13a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6h-5zM9 4h6v2H9V4zm11 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8h16v11z"/>
+    </symbol>
+    <symbol id="icon-messaging" viewBox="0 0 24 24">
+      <path d="M22.5 10.5C22.5 5.529 17.799 1.5 12 1.5S1.5 5.529 1.5 10.5c0 3.327 2.1 6.223 5.25 7.82V22.5l4.35-2.9c.297.026.598.04.9.04 5.799 0 10.5-4.029 10.5-9zM12 18.14a7.48 7.48 0 0 1-.9-.054l-2.6 1.733v-2.072C5.352 16.326 3 13.626 3 10.5 3 6.364 7.037 3 12 3s9 3.364 9 7.5-4.037 7.5-9 7.5z"/>
+    </symbol>
+    <symbol id="icon-notifications" viewBox="0 0 24 24">
+      <path d="M22 19h-1.32a3 3 0 0 0-1.68-.69V11c0-4.073-2.92-7.464-6.85-8.08V2.5a1.5 1.5 0 0 0-3 0v.42C5.24 3.536 2.32 6.927 2.32 11v7.31A3 3 0 0 0 .64 19H0v2h24v-2zm-12.85 2a3 3 0 0 0 5.7 0h-5.7zM4.32 11c0-4.235 3.445-7.68 7.68-7.68s7.68 3.445 7.68 7.68v7H4.32v-7z"/>
+    </symbol>
+    <symbol id="icon-me" viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14.2c-2.505 0-4.755-1.017-6.38-2.664.122-1.854 2.87-3.036 6.38-3.036s6.258 1.182 6.38 2.036a8.47 8.47 0 0 1-6.38 3.664z"/>
+    </symbol>
+    <symbol id="icon-theme-light" viewBox="0 0 24 24">
+      <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zM12 2a1 1 0 0 0-1 1V4a1 1 0 0 0 2 0V3a1 1 0 0 0-1-1zm0 17a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1zM3 11H2a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2zm19 0h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2zM5.636 4.222a1 1 0 0 0-1.414 1.414l.707.707a1 1 0 0 0 1.414-1.414l-.707-.707zm14.142 14.142a1 1 0 0 0-1.414 1.414l.707.707a1 1 0 0 0 1.414-1.414l-.707-.707zM5.636 19.778a1 1 0 0 0 1.414-1.414l-.707-.707a1 1 0 0 0-1.414 1.414l.707.707zm14.142-14.142a1 1 0 0 0 1.414-1.414l-.707-.707a1 1 0 0 0-1.414 1.414l.707.707z"/>
+    </symbol>
+    <symbol id="icon-theme-dark" viewBox="0 0 24 24">
+      <path d="M12.3 22h-.1c-5.4 0-9.7-4.3-9.7-9.7 0-4.6 3.2-8.6 7.7-9.5.4-.1.8.2.8.6v.2c0 .4-.2.8-.6.9-3.2.7-5.4 3.5-5.4 6.8 0 3.9 3.2 7.1 7.1 7.1 3.3 0 6.1-2.2 6.8-5.4.1-.4.5-.6.9-.6h.2c.4 0 .7.4.6.8-.9 4.5-4.9 7.7-9.4 7.8z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z"/>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <path d="M19 2H5c-1.65 0-3 1.35-3 3v14c0 1.65 1.35 3 3 3h14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3zm1 17c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1v-4.5l3.5-3.5 4.5 4.5 4-4 4 4V19zm0-3.83l-3.3-3.3c-.39-.39-1.02-.39-1.41 0l-4 4-4.5-4.5c-.39-.39-1.02-.39-1.41 0L4 14.2V5c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v10.17zM8.5 10c1.38 0 2.5-1.12 2.5-2.5S9.88 5 8.5 5 6 6.12 6 7.5 7.12 10 8.5 10zm0-3c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1z"/>
+    </symbol>
+    <symbol id="icon-video" viewBox="0 0 24 24">
+      <path d="M21 5c-1.11 0-2 .89-2 2v2.44L15 6v12l4-3.44V17c0 1.11.89 2 2 2h1c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1h-1zM12 4H2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM8 12.5v-1c0-.28.22-.5.5-.5h2c.28 0 .5.22.5.5v1c0 .28-.22.5-.5.5h-2c-.28 0-.5-.22-.5-.5zm4-6.5v2c0 .28-.22.5-.5.5h-8c-.28 0-.5-.22-.5-.5v-2c0-.28.22-.5.5-.5h8c.28 0 .5.22.5.5zm-4 12v-2c0-.28.22-.5.5-.5h4c.28 0 .5.22.5.5v2c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5zm-4-6h2c.28 0 .5.22.5.5v3c0 .28-.22.5-.5.5H4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5z"/>
+    </symbol>
+    <symbol id="icon-event" viewBox="0 0 24 24">
+      <path d="M19 4h-2V3a1 1 0 0 0-2 0v1H9V3a1 1 0 0 0-2 0v1H5c-1.65 0-3 1.35-3 3v12c0 1.65 1.35 3 3 3h14c1.65 0 3-1.35 3-3V7c0-1.65-1.35-3-3-3zm1 15c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V9h16v10zm0-12H4V7c0-.55.45-1 1-1h2v1a1 1 0 0 0 2 0V6h6v1a1 1 0 0 0 2 0V6h2c.55 0 1 .45 1 1v1z"/>
+    </symbol>
+    <symbol id="icon-article" viewBox="0 0 24 24">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM4 4h16v3H4V4zm16 16H4V9h16v11zM6 11h12v2H6v-2zm0 4h12v2H6v-2z"/>
+    </symbol>
+    <symbol id="icon-dots" viewBox="0 0 24 24">
+      <path d="M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm14 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+    </symbol>
+    <symbol id="icon-like" viewBox="0 0 24 24">
+      <path d="M19.46 11l-3.96-6a2 2 0 0 0-3.3.08L11 7.2l-.76-.75a3 3 0 0 0-4.24 0L3.5 8.94a3 3 0 0 0 0 4.24L11 20.76a1.5 1.5 0 0 0 2.12 0l6.37-6.38a3 3 0 0 0-.03-4.38zM11.71 19.35l-7.5-7.58a1 1 0 0 1 0-1.41l2.5-2.5a1 1 0 0 1 1.41 0l1.79 1.8a1 1 0 0 0 1.66-.75v-3.7a.5.5 0 0 1 .84-.36l3.96 6a1 1 0 0 1 0 1.1l-4.26 6.37a.5.5 0 0 1-.4.24.51.51 0 0 1-.5-.22z"/>
+    </symbol>
+    <symbol id="icon-comment" viewBox="0 0 24 24">
+      <path d="M22 10.5c0 4.97-4.48 9-10 9-1.04 0-2.04-.16-2.99-.46L4.5 22v-4.3C2.56 16.1 1.5 13.43 1.5 10.5 1.5 5.53 5.98 1.5 11.5 1.5S21.5 5.53 22 10.5zM11.5 3C7.09 3 3.5 6.14 3.5 10s3.59 7 8 7c.88 0 1.73-.13 2.53-.38l.64-.2 2.33 1.33v-2.07l.63-.44C19.11 14.16 20.5 12.22 20.5 10c0-3.86-3.59-7-8-7z"/>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <path d="M23.12 9.88l-7.5-6a1.25 1.25 0 0 0-2.02.98V8c-5.88.24-9.39 3.09-10.87 8.35a1.25 1.25 0 0 0 2.21 1.2c2.09-3.05 4.54-4.5 8.66-4.53v3.1a1.25 1.25 0 0 0 2.02.98l7.5-6a1.25 1.25 0 0 0 0-1.95zm-6.52 4.08V12c-4.47.03-7.53 1.51-9.61 4.14C8 12.18 11.39 9.87 16.6 9.87v-2L21.6 11.87l-5 4.09z"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="M2 3v18l20-9L2 3zm2 3.12L17.06 12 4 15.88V6.12z"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M19.78 5.64a1 1 0 0 0-1.41-1.41L12 10.59 5.64 4.23a1 1 0 1 0-1.41 1.41L10.59 12l-6.36 6.36a1 1 0 1 0 1.41 1.41L12 13.41l6.36 6.36a1 1 0 0 0 1.41-1.41L13.41 12l6.37-6.36z"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 14H4V7h4.05l1.83-2h4.24l1.83 2H20v12zm-8-9c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/>
+    </symbol>
+  </svg>
+
+  <!-- Sticky Navbar Header -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Brand & Search -->
+      <div class="header-left">
+        <a href="#" class="logo-link" id="logo-home-trigger">
+          <svg class="icon icon-logo"><use href="#icon-logo"></use></svg>
+        </a>
+        <div class="search-box" id="search-box-container">
+          <svg class="icon icon-search"><use href="#icon-search"></use></svg>
+          <input type="text" id="global-search-input" placeholder="Search" autocomplete="off">
+          <div class="search-results-dropdown hidden" id="search-dropdown">
+            <!-- Results populate here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation & Custom Controls -->
+      <div class="header-right">
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active" data-target="feed">
+            <div class="nav-icon-wrapper">
+              <svg class="icon"><use href="#icon-home"></use></svg>
+            </div>
+            <span class="nav-label">Home</span>
+          </a>
+          <a href="#" class="nav-item" data-target="network">
+            <div class="nav-icon-wrapper">
+              <svg class="icon"><use href="#icon-network"></use></svg>
+              <span class="badge badge-network hidden">3</span>
+            </div>
+            <span class="nav-label">My Network</span>
+          </a>
+          <a href="#" class="nav-item" data-target="jobs">
+            <div class="nav-icon-wrapper">
+              <svg class="icon"><use href="#icon-jobs"></use></svg>
+            </div>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="#" class="nav-item" data-target="messaging">
+            <div class="nav-icon-wrapper">
+              <svg class="icon"><use href="#icon-messaging"></use></svg>
+              <span class="badge badge-messages hidden">2</span>
+            </div>
+            <span class="nav-label">Messaging</span>
+          </a>
+          <a href="#" class="nav-item" data-target="notifications">
+            <div class="nav-icon-wrapper">
+              <svg class="icon"><use href="#icon-notifications"></use></svg>
+              <span class="badge badge-notifications">4</span>
+            </div>
+            <span class="nav-label">Notifications</span>
+          </a>
+          
+          <!-- Me Dropdown Trigger -->
+          <div class="nav-item-me" id="me-dropdown-trigger">
+            <div class="me-avatar-container">
+              <img src="assets/avatar_user.png" alt="Profile" class="nav-user-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+            </div>
+            <span class="nav-label-me">Me ▼</span>
+            
+            <!-- Me Dropdown Content -->
+            <div class="me-dropdown hidden" id="me-dropdown-menu">
+              <div class="me-dropdown-header">
+                <img src="assets/avatar_user.png" alt="Profile" class="dropdown-user-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+                <div class="dropdown-user-info">
+                  <h4 class="user-fullname">Alex Morgan</h4>
+                  <p class="user-headline">Senior Software Engineer & Tech Innovator</p>
+                </div>
+              </div>
+              <a href="#" class="dropdown-view-profile-btn" data-target="profile">View Profile</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-section">
+                <h5>Account</h5>
+                <a href="#">Settings & Privacy</a>
+                <a href="#">Help</a>
+                <a href="#">Language</a>
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-section">
+                <h5>Manage</h5>
+                <a href="#">Posts & Activity</a>
+                <a href="#">Job Posting Account</a>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-signout">Sign Out</a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Theme Toggle Controls -->
+        <div class="theme-toggle-container">
+          <div class="vertical-divider"></div>
+          <button class="theme-toggle-btn" id="theme-switcher-btn" aria-label="Toggle dark mode">
+            <svg class="icon icon-theme-light"><use href="#icon-theme-light"></use></svg>
+            <svg class="icon icon-theme-dark hidden"><use href="#icon-theme-dark"></use></svg>
+          </button>
+        </div>
+      </div>
+      
+    </div>
+  </header>
+
+  <!-- Application Body Grid -->
+  <main class="app-body">
+    <div class="body-container">
+      
+      <!-- Left Sidebar: Profile Summary & navigation elements -->
+      <aside class="sidebar-left">
+        <!-- Profile card summary -->
+        <div class="card profile-summary-card">
+          <div class="profile-bg-banner" style="background-image: url('assets/profile_banner.png');"></div>
+          <div class="profile-avatar-wrapper">
+            <a href="#" data-target="profile">
+              <img src="assets/avatar_user.png" alt="Alex Morgan Avatar" class="profile-summary-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+            </a>
+          </div>
+          <div class="profile-details">
+            <a href="#" class="profile-name-link" data-target="profile">
+              <h3 class="user-fullname">Alex Morgan</h3>
+            </a>
+            <p class="user-headline">Senior Software Engineer & Tech Innovator</p>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-row">
+              <span class="stat-label">Profile viewers</span>
+              <span class="stat-value" id="profile-viewers-count">142</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Connections</span>
+              <span class="stat-value-group">
+                <span class="stat-value" id="sidebar-connections-count">482</span>
+                <span class="stat-sublabel">Grow your network</span>
+              </span>
+            </div>
+          </div>
+          <a href="#" class="profile-my-items">
+            <span class="item-icon">🔖</span>
+            <span class="item-text">My items</span>
+          </a>
+        </div>
+
+        <!-- Groups & Discover Card -->
+        <div class="card discover-card sticky-sidebar-item">
+          <div class="discover-section">
+            <h4>Recent</h4>
+            <ul class="discover-list">
+              <li><a href="#"># webdevelopment</a></li>
+              <li><a href="#"># javascript</a></li>
+              <li><a href="#"># artificialintelligence</a></li>
+              <li><a href="#"># reactjs</a></li>
+            </ul>
+          </div>
+          <div class="discover-section">
+            <h4 class="section-title-interactive">Groups <span class="badge-plus">+</span></h4>
+            <ul class="discover-list">
+              <li><a href="#">👥 Silicon Valley Tech Alliance</a></li>
+              <li><a href="#">👥 UX/UI Designers Forum</a></li>
+            </ul>
+          </div>
+          <div class="discover-section">
+            <h4>Events <span class="badge-plus">+</span></h4>
+          </div>
+          <div class="discover-section">
+            <h4>Followed Hashtags</h4>
+            <ul class="discover-list">
+              <li><a href="#"># careers</a></li>
+              <li><a href="#"># openforwork</a></li>
+            </ul>
+          </div>
+          <div class="discover-footer">
+            <a href="#" id="discover-more-trigger">Discover more</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Panel (SPA Container) -->
+      <section class="feed-center">
+        
+        <!-- SECTION 1: FEED VIEW (ACTIVE BY DEFAULT) -->
+        <div id="feed-view" class="view-panel">
+          <!-- Start a Post Composer Card -->
+          <div class="card start-post-card">
+            <div class="composer-top">
+              <img src="assets/avatar_user.png" alt="Avatar" class="composer-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+              <button class="composer-trigger-btn" id="open-post-modal-btn">Start a post</button>
+            </div>
+            <div class="composer-actions">
+              <button class="action-btn" id="composer-photo-btn">
+                <svg class="icon icon-image icon-color-photo"><use href="#icon-image"></use></svg>
+                <span>Photo</span>
+              </button>
+              <button class="action-btn">
+                <svg class="icon icon-video icon-color-video"><use href="#icon-video"></use></svg>
+                <span>Video</span>
+              </button>
+              <button class="action-btn">
+                <svg class="icon icon-event icon-color-event"><use href="#icon-event"></use></svg>
+                <span>Event</span>
+              </button>
+              <button class="action-btn">
+                <svg class="icon icon-article icon-color-article"><use href="#icon-article"></use></svg>
+                <span>Write article</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Sort Bar -->
+          <div class="feed-sort-bar">
+            <hr class="sort-line">
+            <div class="sort-select-wrapper">
+              <span class="sort-label">Sort by:</span>
+              <button class="sort-btn" id="sort-selector-btn">Top ▼</button>
+              <div class="sort-dropdown hidden" id="sort-dropdown-menu">
+                <a href="#" class="sort-option active" data-sort="top">Top</a>
+                <a href="#" class="sort-option" data-sort="recent">Recent</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Feed Posts List Container -->
+          <div id="posts-feed-container">
+            <!-- Dynamic Post Cards will be loaded here via JS -->
+            <div class="feed-loading-placeholder">
+              <div class="spinner"></div>
+              <span>Fetching professional insights...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: MY NETWORK VIEW (HIDDEN BY DEFAULT) -->
+        <div id="network-view" class="view-panel hidden">
+          <div class="card network-header-card">
+            <h2>Manage my network</h2>
+            <div class="network-menu-grid">
+              <div class="network-menu-item">
+                <span class="menu-icon">👥</span>
+                <span class="menu-label">Connections</span>
+                <span class="menu-count" id="network-total-count">482</span>
+              </div>
+              <div class="network-menu-item">
+                <span class="menu-icon">📖</span>
+                <span class="menu-label">Contacts</span>
+                <span class="menu-count">3,205</span>
+              </div>
+              <div class="network-menu-item">
+                <span class="menu-icon">👤</span>
+                <span class="menu-label">People I Follow</span>
+                <span class="menu-count">19</span>
+              </div>
+              <div class="network-menu-item">
+                <span class="menu-icon">🏢</span>
+                <span class="menu-label">Pages</span>
+                <span class="menu-count">45</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Invitations Card -->
+          <div class="card network-invitations-card">
+            <div class="card-header">
+              <h3>Invitations</h3>
+              <a href="#" class="see-all-link">See all</a>
+            </div>
+            <div class="invitations-list" id="pending-invitations-list">
+              <!-- Dynamically populated invitation rows -->
+            </div>
+          </div>
+
+          <!-- People You May Know Grid -->
+          <div class="network-recommendations">
+            <h3 class="grid-section-title">People you may know based on your profile</h3>
+            <div class="recommendations-grid" id="network-recommendations-grid">
+              <!-- Dynamically populated connect cards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: JOBS VIEW (HIDDEN BY DEFAULT) -->
+        <div id="jobs-view" class="view-panel hidden">
+          <!-- Job Search Card -->
+          <div class="card jobs-search-card">
+            <h2>Search your next career step</h2>
+            <div class="search-inputs-grid">
+              <div class="search-input-field">
+                <svg class="icon"><use href="#icon-search"></use></svg>
+                <input type="text" id="job-search-title" placeholder="Job title, skill, or company">
+              </div>
+              <div class="search-input-field">
+                <span class="pin-icon">📍</span>
+                <input type="text" id="job-search-location" placeholder="City, state, or remote">
+              </div>
+              <button class="jobs-search-btn" id="job-search-submit-btn">Search</button>
+            </div>
+            <div class="filter-chips">
+              <button class="filter-chip active" data-filter="all">All Jobs</button>
+              <button class="filter-chip" data-filter="remote">Remote</button>
+              <button class="filter-chip" data-filter="hybrid">Hybrid</button>
+              <button class="filter-chip" data-filter="full-time">Full-time</button>
+            </div>
+          </div>
+
+          <!-- Job Listings List -->
+          <div class="jobs-recommendations">
+            <h3 class="section-title-accent">Recommended for you</h3>
+            <p class="section-subtitle">Based on your profile and search history</p>
+            <div class="jobs-list" id="jobs-listings-container">
+              <!-- Dynamically loaded jobs -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: MESSAGING VIEW (HIDDEN BY DEFAULT) -->
+        <div id="messaging-view" class="view-panel hidden">
+          <div class="card messaging-full-card">
+            <div class="messaging-split-layout">
+              
+              <!-- Left Chat List Pane -->
+              <div class="messaging-left-pane">
+                <div class="chat-search-bar">
+                  <svg class="icon"><use href="#icon-search"></use></svg>
+                  <input type="text" id="chat-list-search" placeholder="Search messages">
+                </div>
+                <div class="chats-list-wrapper" id="full-chats-list">
+                  <!-- Dynamically populated chat threads -->
+                </div>
+              </div>
+
+              <!-- Right Active Thread Pane -->
+              <div class="messaging-right-pane">
+                <div class="active-chat-header" id="full-chat-active-header">
+                  <!-- Active contact details -->
+                </div>
+                <div class="chat-messages-container" id="full-chat-messages-box">
+                  <!-- Scrollable message bubbles -->
+                </div>
+                <div class="chat-input-bar">
+                  <textarea id="full-chat-message-input" placeholder="Write a message..."></textarea>
+                  <div class="chat-input-actions">
+                    <div class="media-triggers">
+                      <button class="media-trigger-btn" aria-label="Attach Photo">🖼️</button>
+                      <button class="media-trigger-btn" aria-label="Attach File">📎</button>
+                    </div>
+                    <button class="chat-send-btn" id="full-chat-send-btn">
+                      <svg class="icon"><use href="#icon-send"></use></svg>
+                      <span>Send</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: NOTIFICATIONS VIEW (HIDDEN BY DEFAULT) -->
+        <div id="notifications-view" class="view-panel hidden">
+          <div class="notifications-layout">
+            
+            <!-- Left Filters -->
+            <div class="notifications-left-aside">
+              <div class="card notification-filters-card">
+                <h4>Manage your Notifications</h4>
+                <div class="notif-filter-links">
+                  <a href="#" class="notif-filter-link active" data-filter="all">All</a>
+                  <a href="#" class="notif-filter-link" data-filter="my-posts">My posts</a>
+                  <a href="#" class="notif-filter-link" data-filter="mentions">Mentions</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications Center -->
+            <div class="notifications-center-content">
+              <div class="card notifications-list-card">
+                <div class="card-header">
+                  <h3>Notifications</h3>
+                  <button class="mark-all-read-btn" id="mark-all-notifications-read">Mark all as read</button>
+                </div>
+                <div class="notifications-list" id="notifications-items-container">
+                  <!-- Dynamically populated notifications -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 6: PROFILE VIEW (HIDDEN BY DEFAULT) -->
+        <div id="profile-view" class="view-panel hidden">
+          
+          <!-- Large Profile Card -->
+          <div class="card profile-header-card">
+            <div class="profile-banner-full" style="background-image: url('assets/profile_banner.png');">
+              <button class="banner-edit-btn" title="Edit background">✏️</button>
+            </div>
+            
+            <div class="profile-header-main">
+              <div class="avatar-edit-wrapper">
+                <img src="assets/avatar_user.png" alt="Avatar" class="profile-full-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+                <button class="avatar-edit-btn" title="Edit avatar">📷</button>
+              </div>
+              
+              <div class="profile-actions-wrapper">
+                <button class="edit-profile-btn" id="edit-profile-trigger">✏️</button>
+              </div>
+
+              <div class="profile-headline-details">
+                <div class="details-left">
+                  <h1 class="user-fullname" id="profile-detail-name">Alex Morgan</h1>
+                  <p class="profile-badge-pronoun">He/Him</p>
+                  <p class="user-headline" id="profile-detail-headline">Senior Software Engineer & Tech Innovator</p>
+                  <p class="profile-location" id="profile-detail-location">San Francisco, California, United States • <a href="#" class="contact-info-link">Contact info</a></p>
+                  <p class="profile-connections-count"><span class="connections-bold" id="profile-connections-num">482</span> connections</p>
+                  
+                  <div class="profile-main-cta-group">
+                    <button class="btn btn-primary" id="open-to-work-badge-trigger">Open to</button>
+                    <button class="btn btn-secondary">Add profile section</button>
+                    <button class="btn btn-outline-circle">More</button>
+                  </div>
+                </div>
+                
+                <div class="details-right">
+                  <div class="edu-work-mini-row">
+                    <span class="mini-icon">🏢</span>
+                    <span class="mini-text">Antigravity Technologies</span>
+                  </div>
+                  <div class="edu-work-mini-row">
+                    <span class="mini-icon">🎓</span>
+                    <span class="mini-text">Stanford University</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open to Work banner panel -->
+              <div class="open-to-work-panel" id="open-to-work-panel">
+                <div class="otw-details">
+                  <h4>Open to work</h4>
+                  <p>Software Engineer, Frontend Developer, and Full Stack Developer roles</p>
+                  <a href="#">Show details</a>
+                </div>
+                <button class="otw-close-btn" title="Remove badge">×</button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- About Section Card -->
+          <div class="card profile-about-card">
+            <div class="section-title-edit">
+              <h3>About</h3>
+              <button class="section-edit-btn" id="edit-about-trigger">✏️</button>
+            </div>
+            <p class="about-text-content" id="profile-about-text">
+              Passionate Senior Software Engineer with 6+ years of experience crafting beautiful, state-of-the-art web architectures. I specialize in building highly scalable, performance-driven interfaces utilizing vanilla technologies and modern framework paradigms. Dedicated to mentoring developers, driving UI engineering standards, and integrating AI workflows.
+            </p>
+          </div>
+
+          <!-- Experience Section Card -->
+          <div class="card profile-experience-card">
+            <div class="section-title-edit">
+              <h3>Experience</h3>
+              <button class="section-edit-btn">➕</button>
+            </div>
+            <div class="experience-timeline">
+              <div class="timeline-item">
+                <div class="company-logo-placeholder">🏢</div>
+                <div class="timeline-item-content">
+                  <h4>Senior Software Engineer</h4>
+                  <h5>Antigravity Technologies • Full-time</h5>
+                  <p class="timeline-duration">Jun 2023 - Present • 3 yrs 2 mos</p>
+                  <p class="timeline-location">San Francisco, CA • Hybrid</p>
+                  <p class="timeline-desc">Leading frontend architecture overhaul using advanced JS frameworks and optimizing browser paint pipelines. Architected internal UI systems increasing developer velocity by 40%.</p>
+                </div>
+              </div>
+              <div class="timeline-divider"></div>
+              <div class="timeline-item">
+                <div class="company-logo-placeholder">💼</div>
+                <div class="timeline-item-content">
+                  <h4>Software Engineer</h4>
+                  <h5>Vertex Global Networks • Full-time</h5>
+                  <p class="timeline-duration">Sep 2020 - May 2023 • 2 yrs 9 mos</p>
+                  <p class="timeline-location">Seattle, WA • Remote</p>
+                  <p class="timeline-desc">Implemented responsive dashboards with complex data visualizations. Built scalable REST/GraphQL APIs and integrated real-time chat infrastructures.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Card -->
+          <div class="card profile-education-card">
+            <div class="section-title-edit">
+              <h3>Education</h3>
+              <button class="section-edit-btn">➕</button>
+            </div>
+            <div class="education-list">
+              <div class="education-item">
+                <div class="edu-logo-placeholder">🎓</div>
+                <div class="education-content">
+                  <h4>Stanford University</h4>
+                  <h5>Master of Science - MS, Computer Science</h5>
+                  <p class="edu-duration">2018 - 2020</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Card -->
+          <div class="card profile-skills-card">
+            <div class="section-title-edit">
+              <h3>Skills</h3>
+              <button class="section-edit-btn">✏️</button>
+            </div>
+            <div class="skills-tag-grid" id="skills-badge-list">
+              <div class="skill-badge-card">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <button class="endorse-btn">Endorse • <span class="endorse-count">47</span></button>
+              </div>
+              <div class="skill-badge-card">
+                <span class="skill-name">CSS Grid & Flexbox</span>
+                <button class="endorse-btn">Endorse • <span class="endorse-count">38</span></button>
+              </div>
+              <div class="skill-badge-card">
+                <span class="skill-name">Frontend Architecture</span>
+                <button class="endorse-btn">Endorse • <span class="endorse-count">32</span></button>
+              </div>
+              <div class="skill-badge-card">
+                <span class="skill-name">UI Engineering</span>
+                <button class="endorse-btn">Endorse • <span class="endorse-count">29</span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Right Sidebar: LinkedIn News & Promotional features -->
+      <aside class="sidebar-right">
+        <!-- LinkedIn News Card -->
+        <div class="card news-card">
+          <div class="news-header">
+            <h3>LinkedIn News</h3>
+            <span class="info-icon" title="Curated professional news">ℹ️</span>
+          </div>
+          <ul class="news-list" id="news-stories-container">
+            <!-- Dynamically populated news stories -->
+          </ul>
+          <button class="show-more-news-btn" id="news-expand-toggle">Show more ▲</button>
+        </div>
+
+        <!-- Ad Banner Card -->
+        <div class="card ad-card">
+          <span class="ad-label">Ad •••</span>
+          <p class="ad-slogan">Build stunning web projects with Antigravity AI.</p>
+          <div class="ad-avatars">
+            <img src="assets/avatar_user.png" alt="User" class="ad-user-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+            <svg class="icon icon-logo ad-brand-logo"><use href="#icon-logo"></use></svg>
+          </div>
+          <p class="ad-text">Alex, leverage advanced agentic workflows to skyrocket your programming velocity.</p>
+          <button class="btn btn-outline" onclick="window.open('https://deepmind.google', '_blank')">Explore Antigravity</button>
+        </div>
+
+        <!-- Sticky Footer Links -->
+        <div class="sidebar-footer sticky-sidebar-item">
+          <div class="footer-links-grid">
+            <a href="#">About</a>
+            <a href="#">Accessibility</a>
+            <a href="#">Help Center</a>
+            <a href="#">Privacy & Terms</a>
+            <a href="#">Ad Choices</a>
+            <a href="#">Advertising</a>
+            <a href="#">Business Services</a>
+            <a href="#">Get the LinkedIn app</a>
+            <a href="#">More</a>
+          </div>
+          <div class="footer-copyright">
+            <svg class="icon icon-logo footer-logo"><use href="#icon-logo"></use></svg>
+            <span>LinkedIn Corporation © 2026</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Persistent Collapsible Bottom-Right Messaging Drawer -->
+  <div class="messaging-drawer collapsed" id="bottom-messaging-drawer">
+    <div class="drawer-header" id="drawer-header-toggle">
+      <div class="drawer-header-left">
+        <div class="drawer-user-badge">
+          <img src="assets/avatar_user.png" alt="User" class="drawer-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+          <span class="active-dot"></span>
+        </div>
+        <span class="drawer-title">Messaging</span>
+      </div>
+      <div class="drawer-header-right">
+        <button class="drawer-btn" title="Compose message">📝</button>
+        <button class="drawer-btn" id="drawer-toggle-arrow">▲</button>
+      </div>
+    </div>
+    
+    <!-- Drawer Body -->
+    <div class="drawer-body">
+      <!-- Chat Threads List -->
+      <div class="drawer-threads-list" id="drawer-threads-list-box">
+        <!-- populated via JS -->
+      </div>
+      
+      <!-- Inside Active Thread View (hidden by default inside drawer) -->
+      <div class="drawer-active-thread hidden" id="drawer-active-thread-pane">
+        <div class="active-thread-top">
+          <button class="back-to-threads-btn" id="drawer-chat-back-btn">◀ Back</button>
+          <span class="active-thread-name" id="drawer-chat-contact-name">Sarah Jenkins</span>
+        </div>
+        <div class="drawer-messages-list" id="drawer-messages-scroll-box">
+          <!-- Dynamic bubbles -->
+        </div>
+        <div class="drawer-input-compose">
+          <input type="text" id="drawer-message-input" placeholder="Type a message...">
+          <button class="drawer-send-btn" id="drawer-message-send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Create Post Modal -->
+  <div class="modal-overlay hidden" id="create-post-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Create a post</h3>
+        <button class="modal-close-btn" id="close-post-modal-btn">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="post-creator-profile">
+          <img src="assets/avatar_user.png" alt="Profile" class="post-creator-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23ccc%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 font-family=%22sans-serif%22 fill=%22%23666%22>ME</text></svg>'">
+          <div class="creator-meta">
+            <h4>Alex Morgan</h4>
+            <button class="audience-selector">🌐 Anyone ▼</button>
+          </div>
+        </div>
+        <textarea id="post-textarea" placeholder="What do you want to talk about?" autofocus></textarea>
+        
+        <!-- Optional Image attachment preview area -->
+        <div class="post-image-attachment-preview hidden" id="post-image-preview-box">
+          <img src="" alt="Attached post image" id="attached-preview-img">
+          <button class="remove-attachment-btn" id="remove-img-attach-btn">×</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button class="attach-media-btn" id="modal-attach-photo-btn" title="Add a photo">
+            <svg class="icon"><use href="#icon-image"></use></svg>
+          </button>
+          <button class="attach-media-btn" title="Add a video">
+            <svg class="icon"><use href="#icon-video"></use></svg>
+          </button>
+          <button class="attach-media-btn" title="Add a document">
+            <svg class="icon"><use href="#icon-event"></use></svg>
+          </button>
+        </div>
+        <button class="btn btn-primary post-submit-btn disabled" id="submit-new-post-btn" disabled>Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Edit Profile Modal -->
+  <div class="modal-overlay hidden" id="edit-profile-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Edit intro</h3>
+        <button class="modal-close-btn" id="close-profile-modal-btn">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-profile-form" class="modal-form">
+          <div class="form-group">
+            <label for="input-first-name">First name *</label>
+            <input type="text" id="input-first-name" required value="Alex">
+          </div>
+          <div class="form-group">
+            <label for="input-last-name">Last name *</label>
+            <input type="text" id="input-last-name" required value="Morgan">
+          </div>
+          <div class="form-group">
+            <label for="input-headline">Headline *</label>
+            <input type="text" id="input-headline" required value="Senior Software Engineer & Tech Innovator">
+          </div>
+          <div class="form-group">
+            <label for="input-location">Location *</label>
+            <input type="text" id="input-location" required value="San Francisco, California, United States">
+          </div>
+          <div class="form-group">
+            <label for="input-about">About / Summary</label>
+            <textarea id="input-about" rows="4">Passionate Senior Software Engineer with 6+ years of experience crafting beautiful, state-of-the-art web architectures. I specialize in building highly scalable, performance-driven interfaces utilizing vanilla technologies and modern framework paradigms. Dedicated to mentoring developers, driving UI engineering standards, and integrating AI workflows.</textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-profile-edit-btn">Cancel</button>
+        <button class="btn btn-primary" id="save-profile-edit-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Image Attach Modal -->
+  <div class="modal-overlay hidden" id="image-upload-modal">
+    <div class="modal-container modal-small">
+      <div class="modal-header">
+        <h3>Select Post Image</h3>
+        <button class="modal-close-btn" id="close-image-modal-btn">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="image-modal-subtext">Choose a professional graphic to attach to your post:</p>
+        <div class="image-options-grid">
+          <div class="image-option-card" data-img-path="assets/post_image_1.png">
+            <div class="img-preview-aspect" style="background-image: url('assets/post_image_1.png');"></div>
+            <span>Minimalist Coding Workspace</span>
+          </div>
+          <div class="image-option-card" data-img-path="assets/post_image_2.png">
+            <div class="img-preview-aspect" style="background-image: url('assets/post_image_2.png');"></div>
+            <span>Tech Collaboration Meeting</span>
+          </div>
+          <div class="image-option-card" data-img-path="assets/profile_banner.png">
+            <div class="img-preview-aspect" style="background-image: url('assets/profile_banner.png');"></div>
+            <span>Abstract Blue Banner</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-image-attach-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Job Application Modal -->
+  <div class="modal-overlay hidden" id="job-apply-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="apply-modal-job-title">Apply for Software Engineer</h3>
+        <button class="modal-close-btn" id="close-job-apply-modal-btn">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form" id="job-apply-form">
+          <p class="apply-modal-company" id="apply-modal-job-company">Google • Mountain View, CA</p>
+          <div class="form-group">
+            <label for="apply-name">Full Name *</label>
+            <input type="text" id="apply-name" required value="Alex Morgan">
+          </div>
+          <div class="form-group">
+            <label for="apply-email">Email Address *</label>
+            <input type="email" id="apply-email" required value="alex.morgan@stanford.edu">
+          </div>
+          <div class="form-group">
+            <label for="apply-phone">Phone Number *</label>
+            <input type="tel" id="apply-phone" required value="+1 (555) 019-2834">
+          </div>
+          <div class="form-group">
+            <label>Resume *</label>
+            <div class="mock-file-upload">
+              <span class="upload-icon">📄</span>
+              <div class="upload-details">
+                <span class="file-name">Alex_Morgan_Resume_2026.pdf</span>
+                <span class="file-size">420 KB • Uploaded from profile</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-job-apply-btn">Cancel</button>
+        <button class="btn btn-primary" id="submit-job-apply-btn">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-notification hidden" id="toast-notif">
+    <span class="toast-message">Application submitted successfully!</span>
+  </div>
+
+  <!-- JavaScript Main Application Bundle -->
+  <script src="app.js"></script>
+</body>
+</html>
